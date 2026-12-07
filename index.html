@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Adekunle Adenika, Health Business Analyst</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Portfolio of Adekunle Adenika, a Health Business Analyst in Edinburgh. Case studies in specimen tracking, medication delivery and business requirements.">
+<meta name="description" content="Portfolio of Adekunle Adenika, a Health Business Analyst in Edinburgh. Case studies in specimen tracking, telemedicine, medication delivery and business requirements.">
 <meta name="author" content="Adekunle Adenika">
 <meta name="theme-color" content="#10213a">
 <meta property="og:type" content="website">
@@ -13,7 +13,11 @@
 <meta property="og:image" content="assets/images/social-preview.jpg">
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+  // Runs first, so the page opens in the visitor's saved mode without a flash
+  document.documentElement.classList.add('js');
+  try { if (localStorage.getItem('mode') === 'light') document.documentElement.dataset.mode = 'light'; } catch {}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,6 +31,11 @@
     <a href="#skills">Skills</a>
     <a href="#contact">Contact</a>
   </nav>
+  <button class="mode" type="button">
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="currentColor"/></svg>
+    <span>Light mode</span>
+  </button>
 </header>
 
 <main id="main">
@@ -137,6 +146,69 @@
       </dl>
       <p>These are approximate case-study estimates that depend on validating the assumptions. They are not results from a live deployment.</p>
     </div>
+  </div>
+</section>
+
+<!-- ============ TELEMEDICINE ============ -->
+<section class="wrap tele" aria-labelledby="tele-title">
+  <div class="feature-head">
+    <div>
+      <p class="kind">Telemedicine platform, a team case study</p>
+      <h2 id="tele-title">Moving care online while keeping every record safe</h2>
+      <p class="lead">The scenario: a community health network with one hospital and 15 clinics, where patients book by phone and wait days to be seen. Our team of five business analysts took the problem from stakeholder analysis to a sprint-ready backlog.</p>
+    </div>
+    <img class="thumb" src="assets/images/project-telemedicine.svg" width="800" height="520" loading="lazy" alt="Illustration of a clinician speaking to a patient by video on a laptop, with a confirmed appointment and a security shield beside it">
+  </div>
+
+  <div class="tele-grid">
+    <div class="box">
+      <h3>What the platform needed to change</h3>
+      <ul class="targets">
+        <li><h4>Missed appointments</h4><div class="bars"><span style="--w:100%">25% baseline</span><span class="goal" style="--w:60%">15% target</span></div></li>
+        <li><h4>Average routine wait</h4><div class="bars"><span style="--w:100%">5 days baseline</span><span class="goal" style="--w:60%">3 days target</span></div></li>
+        <li><h4>Daily call time per clinic</h4><div class="bars"><span style="--w:100%">2 hours baseline</span><span class="goal" style="--w:50%">1 hour target</span></div></li>
+      </ul>
+      <p class="small">Proposed targets for six months after go-live. Baselines are illustrative.</p>
+    </div>
+
+    <div class="box mine">
+      <h3>My part: security, compliance and EHR integration</h3>
+      <p>I was the assigned owner of this epic in Jira. It covers the controls that decide whether a telemedicine service can be trusted:</p>
+      <ul>
+        <li>Appointments, notes and prescriptions reach the correct patient record, and each transfer is acknowledged and logged.</li>
+        <li>Retries never create duplicate records.</li>
+        <li>Access depends on role, and denied attempts are recorded.</li>
+        <li>Health data is encrypted in transit and at rest, with a protected audit trail.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>A requirement that can be tested</h3>
+      <p>One acceptance criterion from the EHR synchronisation story:</p>
+      <dl class="criteria">
+        <div><dt>Given</dt><dd>the EHR rejects a record or patient matching fails,</dd></div>
+        <div><dt>When</dt><dd>synchronisation is attempted,</dd></div>
+        <div><dt>Then</dt><dd>the record is held for reconciliation, the failure is visible and no incorrect patient record is updated.</dd></div>
+      </dl>
+    </div>
+
+    <div class="box">
+      <h3>What the team produced</h3>
+      <p>A business case comparing three options, a RACI matrix, a cross-functional TO-BE process map, and ten features traced to client requirements.</p>
+      <p>In Jira, we set up five epics and 13 user stories, estimated at 73 story points and planned across three sprints.</p>
+      <p>We recommended an integrated platform over online booking alone, starting with discovery and a controlled pilot.</p>
+    </div>
+  </div>
+
+  <div class="roi">
+    <h3>The modelled return</h3>
+    <dl>
+      <div><dt>Initial budget</dt><dd>$66,000</dd></div>
+      <div><dt>Annual running cost</dt><dd>$18,000</dd></div>
+      <div><dt>Payback</dt><dd>1.2 years</dd></div>
+      <div><dt>Return over three years</dt><dd>82.5%</dd></div>
+    </dl>
+    <p>These are illustrative figures for a four-clinic pilot and would need validating before investment. The work covers analysis and planning; the platform has not been built.</p>
   </div>
 </section>
 
@@ -270,7 +342,7 @@
     </div>
     <div class="cell">
       <h3>Business analysis</h3>
-      <p>Requirements gathering, stakeholder analysis, AS-IS process mapping, RACI, options appraisal, business cases, cost-benefit and ROI analysis, benefits realisation, UAT planning and SDLC.</p>
+      <p>Requirements gathering, stakeholder analysis, AS-IS process mapping, RACI, options appraisal, business cases, cost-benefit and ROI analysis, benefits realisation, UAT planning, user stories, acceptance criteria, Agile sprint planning and SDLC.</p>
     </div>
     <div class="cell">
       <h3>Healthcare data</h3>
@@ -303,11 +375,29 @@
 <!-- ============ CONTACT ============ -->
 <footer class="contact" id="contact">
   <div class="wrap">
-    <h2>Hiring a business analyst?</h2>
-    <p>I am interested in business analyst, healthcare data analyst, and project or operations analyst roles in the UK.</p>
-    <p class="email"><a href="mailto:adenikaadekunle@gmail.com">adenikaadekunle<wbr>@gmail.com</a></p>
-    <button class="button copy" type="button" data-copy="adenikaadekunle@gmail.com" hidden>Copy email address</button>
-    <span class="copy-status" role="status"></span>
+    <div class="contact-grid">
+      <div>
+        <h2>Hiring a business analyst?</h2>
+        <p>I am interested in business analyst, healthcare data analyst, and project or operations analyst roles in the UK. Send me a message and I will reply by email.</p>
+        <h3>Prefer email?</h3>
+        <p class="email"><a href="mailto:adenikaadekunle@gmail.com">adenikaadekunle<wbr>@gmail.com</a></p>
+        <button class="button button-quiet copy" type="button" data-copy="adenikaadekunle@gmail.com" hidden>Copy email address</button>
+        <span class="copy-status" role="status"></span>
+      </div>
+
+      <!-- Messages go to your Formspree account through the address in "action" -->
+      <form class="form" action="https://formspree.io/f/xrpqjveg" method="POST">
+        <div class="fields">
+          <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+          <div><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div class="wide"><label for="subject">Subject</label><input id="subject" name="subject" required></div>
+          <div class="wide"><label for="message">Message</label><textarea id="message" name="message" rows="6" required></textarea></div>
+        </div>
+        <div class="trap" aria-hidden="true"><label for="gotcha">Leave this empty</label><input id="gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+        <button class="button" type="submit">Send message</button>
+        <p class="form-status" role="status"></p>
+      </form>
+    </div>
     <div class="foot"><span>© 2026 Adekunle Adenika</span><a href="#top">Back to top</a></div>
   </div>
 </footer>
